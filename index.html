@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI待办 · 智能甘特图</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Frappe Gantt 库 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/frappe-gantt/dist/frappe-gantt.css">
+    <script src="https://cdn.jsdelivr.net/npm/frappe-gantt/dist/frappe-gantt.umd.js"></script>
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>📋 AI待办</h1>
+            <button id="themeToggle" class="icon-btn">🌙</button>
+        </header>
+
+        <div class="input-area">
+            <input type="text" id="taskInput" placeholder="输入任务... 或点击麦克风">
+            <button id="micBtn" class="icon-btn">🎤</button>
+            <button id="addBtn">➕</button>
+        </div>
+
+        <!-- 标签过滤 -->
+        <div class="filters">
+            <span class="filter active" data-filter="all">全部</span>
+            <span class="filter" data-filter="工作">工作</span>
+            <span class="filter" data-filter="购物">购物</span>
+            <span class="filter" data-filter="个人">个人</span>
+        </div>
+
+        <!-- 待办列表 -->
+        <ul id="todoList" class="todo-list"></ul>
+
+        <!-- AI功能按钮 -->
+        <div class="ai-actions">
+            <button id="aiSortBtn">🤖 AI排序</button>
+            <button id="aiSuggestBtn">🍽️ 午餐吃啥</button>
+            <button id="aiOptimizeBtn">⚡ AI优化排期</button>
+        </div>
+
+        <!-- 甘特图区域 -->
+        <div class="gantt-section">
+            <button id="toggleGanttBtn" class="secondary-btn">📊 显示甘特图</button>
+            <div id="ganttContainer" style="width:100%; height:400px; display:none; margin-top:20px;"></div>
+        </div>
+
+        <!-- 底部登录状态 -->
+        <div class="user-status">
+            <span id="userEmail">未登录</span>
+            <button id="loginBtn" class="secondary-btn">登录/注册</button>
+        </div>
+    </div>
+
+    <!-- 引入Firebase SDK（模块方式） -->
+    <script type="import">
+        // 这里会写Firebase初始化代码，但我们将所有JS放在单独文件中
+        // 为了模块化，我们在script.js中使用import，所以需要在index.html中声明type="module"
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
